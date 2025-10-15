@@ -233,7 +233,7 @@ class NumpyBufferFType(CBufferFType):
 
             numpy_buffer_allocators[self] = alloc_callback
 
-        alloc_name = f"alloc_{self._dtype.__name__}"
+        alloc_name = f"alloc_{self._dtype.__name__}_{self.ndim}"
 
         ctx.add_global(alloc_name, numpy_buffer_allocators[self])
 
